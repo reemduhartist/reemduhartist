@@ -1,14 +1,179 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<link rel="icon" type="image/svg+xml" href="/vite.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Vite + React + TS</title>
-	</head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K1NG | Love is Art. Art creates Freedom.</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script defer src="assets/js/data-load.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/mini-shop.js"></script>
+</head>
+<body>
 
-	<body>
-		<div id="root"></div>
-		<script type="module" src="/src/react-app/main.tsx"></script>
-	</body>
+  <!-- HERO -->
+  <section id="hero" class="hero-section">
+    <div class="overlay"></div>
+    <div class="hero-content fade-in">
+      <h1>K1NG</h1>
+      <p class="subtitle">Love is Art. Art creates Freedom.</p>
+      <div class="btn-group">
+        <a href="#services" class="btn gold">Work With Me</a>
+        <a href="#portfolio" class="btn outline">View Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section id="about" class="panel about">
+    <div class="inner">
+      <h2>Who Is K1NG</h2>
+      <p>I am the architect of design, identity, and presence.</p>
+      <p>I love to create, mainly for women, but in general. I love sound, I love motion, & I love women...like a lot. Thankfully I'm not a creep about it. Anyway — I write, I create art, I create stability and vision. I am ready to work when you are.</p>
+      <div class="values">
+        <div>
+          <h4>What I Give</h4>
+          <ul>
+            <li>Direction</li>
+            <li>Image & Story</li>
+            <li>Business Structure</li>
+            <li>Protection & Strategy</li>
+          </ul>
+        </div>
+        <div>
+          <h4>What I Expect</h4>
+          <ul>
+            <li>Financial Commitment to Growth</li>
+            <li>Dedication to Yourself & Me</li>
+            <li>Consistency</li>
+            <li>Honesty</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sigil"></p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services" class="services-section">
+    <div class="overlay"></div>
+    <div class="services-bg" id="services-bg"></div>
+    <h2>What I Offer</h2>
+    <div class="service-grid">
+
+      <div class="service-card" data-bg="web.jpg">
+        <h3>Brand Strategy & Expansion</h3>
+        <p>I refine your brand so people take you seriously and pay you accordingly.</p>
+        <span class="price">Starting at $500+</span>
+      </div>
+
+      <div class="service-card" data-bg="web.png">
+        <h3>Web Design & Presence</h3>
+        <p>Your color, your look, & your meaning — tailored for digital and real-world appeal.</p>
+        <span class="price">Starting at $315+</span>
+      </div>
+
+      <div class="service-card" data-bg="security.png">
+        <h3>Brand & Content Security</h3>
+        <p>Protection for your brand, content, and personal life. Proton setup, DCIM, and digital security/maintenance.</p>
+        <span class="price">Starting at $200+</span>
+      </div>
+
+      <div class="service-card" data-bg="assets.png">
+        <h3>Digital Marketplace & Assets</h3>
+        <p>Visuals, covers, banners, and digital assets to elevate your presentation.</p>
+        <span class="price">Starting at $45+</span>
+      </div>
+
+      <div class="service-card vip" data-bg="bgdk-banner.png">
+        <h3>RedLight Universe Integration</h3>
+        <p>Reserved for the chosen — become a living part of the RedLight world.</p>
+        <span class="price">Invitation Only</span>
+      </div>
+
+      <div>
+        <a href="#" id="requestWork" class="btn outline">Let's Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="panel portfolio">
+    <h2>Projects</h2>
+    <div id="project-grid" class="project-grid"></div>
+  </section>
+
+  <!-- MINI SHOP -->
+  <section id="mini-shop" class="panel mini-shop">
+    <h2>Featured Products</h2>
+    <div id="mini-shop-grid" class="mini-shop-grid"></div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="panel cta">
+    <h2>Creativity is the path to freedom.</h2>
+    <p>Let's build and move forward.</p>
+    <div class="cta-buttons">
+      <a href="#services" class="btn gold">Work With Me</a>
+      <a href="#mini-shop" class="btn outline">Personal Merch</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+  <div class="footer-inner">
+    <div class="foot-col">
+      <p class="brand">© 2025 K1NG</p>
+      <p class="note">Energy is sacred — don't waste mine, I won't waste yours.</p>
+    </div>
+    <div class="foot-col links">
+      <a href="#services">Work With Me</a>
+      <a href="#portfolio">Projects</a>
+      <a href="#mini-shop">Shop / Support</a>
+    </div>
+  </div>
+</footer>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeBooking">&times;</span>
+      <h2>Work With K1NG</h2>
+      <form action="mailto:honeyhotstrips@pm.me" method="post" enctype="text/plain">
+        <label>Name</label>
+        <input type="text" name="name" required>
+        <label>Instagram / OnlyFans / Website</label>
+        <input type="text" name="handle" required>
+        <label>What is your vision?</label>
+        <textarea name="goal" rows="3" required></textarea>
+        <label>Are you ready to invest financially?</label>
+        <select name="invest">
+          <option value="Yes">Yes</option>
+          <option value="Not yet">Not yet</option>
+        </select>
+        <button type="submit" class="btn gold">Send Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROJECT MODAL -->
+  <div id="project-modal" class="modal project-modal">
+    <div class="modal-content project-layout">
+      <div class="project-info">
+        <span class="close" id="closeProject">&times;</span>
+        <h2 id="proj-title"></h2>
+        <h4 id="proj-role"></h4>
+        <p id="proj-desc"></p>
+        <div class="project-links">
+          <a href="#" id="proj-home" class="btn outline">Home</a>
+          <a href="#services" class="btn gold">Book</a>
+        </div>
+      </div>
+      <div class="project-gallery" id="proj-gallery"></div>
+    </div>
+  </div>
+
+</body>
 </html>
