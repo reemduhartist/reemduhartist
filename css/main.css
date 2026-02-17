@@ -1,0 +1,569 @@
+/* ==============================
+   BASE THEME
+============================== */
+:root {
+  --bg: #0a0a0c;
+  --velvet: #120b16;
+  --purp: #eba0f1;
+  --creme: #f6eef7;
+  --text: #eaeaea;
+  --muted: #9b9b9b;
+  --radius: 12px;
+  --transition: 0.3s ease;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  background: var(--velvet);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a{
+  text-decoration: none;
+}
+/* ==============================
+   SCROLL FADE EFFECT
+============================== */
+.panel, 
+.services-section {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.panel.visible, 
+.services-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==============================
+   HERO
+============================== */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  background: url('../img/pussy-pop.png') center/cover no-repeat fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--creme);
+}
+.hero-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 2s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  color: var(--purp);
+  text-align: center;
+}
+.subtitle {
+  margin: 1rem 0 2rem;
+  font-size: 1.3rem;
+  color: var(--creme);
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 1.8rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+}
+.btn.gold {
+  background: var(--purp);
+  color: #000;
+}
+.btn.gold:hover {
+  background: #f1d69a;
+}
+/* Transparent outlined button style */
+.btn.outline {
+  border: 2px solid var(--purp);
+  background: transparent;
+  color: var(--creme);
+  padding: 0.9rem 1.8rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 10px rgba(235,160,241,0.15);
+}
+
+.btn.outline:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--purp);
+  transform: translateY(-2px);
+}
+
+/* Center aligned "Let's Work" button */
+.service-grid > div:last-child {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.service-grid .btn.outline {
+  min-width: 200px;
+  text-align: center;
+  display: inline-block;
+}
+
+/* ==============================
+   ABOUT SECTION
+============================== */
+.about {
+  position: relative;
+  text-align: center;
+  padding: 8rem 10%;
+  background: url('../img/blow-me-bella.png') center/cover no-repeat;
+}
+.about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(3px);
+  z-index: 0;
+}
+.about .inner {
+  position: relative;
+  z-index: 2;
+}
+.about h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+  color: var(--creme);
+}
+.about p {
+  color: var(--muted);
+  max-width: 800px;
+  margin: 0.5rem auto;
+  line-height: 1.7;
+}
+.values {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+.values h4 {
+  color: var(--creme);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Center aligned values lists */
+.values > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.values ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: auto;
+  text-align: center;
+}
+.values li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+.values li::before {
+  content: "•";
+  color: var(--creme);
+  font-size: 1.0rem;
+  line-height: 1;
+}
+
+/* ============================= 
+   SERVICES SECTION 
+============================= */
+.services-section {
+  position: relative;
+  padding: 8rem 10%;
+  overflow: hidden;
+}
+.services-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(3px);
+}
+.services-bg {
+  position: absolute;
+  inset: 0;
+  background: url('../img/brand.jpg') center/cover no-repeat;
+  opacity: 0.25;
+  transition: background 0.6s ease, opacity 0.4s ease;
+  z-index: 0;
+  filter: opacity(0.8);
+}
+.services-section h2 {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  color: var(--creme);
+  margin-bottom: 3rem;
+}
+.service-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+}
+.service-card {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--purp);
+  background: rgba(255,255,255,0.06);
+}
+.service-card h3 {
+  color: var(--purp);
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  opacity: .8;
+}
+.service-card li {
+  color: var(--creme);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  opacity: .8;
+}
+
+.price{
+  color: var(--muted);
+}
+.service-card.vip {
+  grid-column: 1 / -1;
+  margin-top: 2rem;
+  background: linear-gradient(145deg, #25000d, #3d0719);
+  border: 1px solid #ff3e74;
+  box-shadow: 0 0 35px rgba(255,0,80,0.35);
+  animation: glowPulse 3.5s ease-in-out infinite alternate;
+}
+.service-card.vip h3 {
+  color: #ff759b;
+}
+#openBooking {
+  display: block;
+  text-align: center;
+  margin: 3rem auto 0;
+}
+
+/* =======================================
+   PORTFOLIO GRID — RESTORED LAYOUT
+======================================= */
+.portfolio {
+  padding: 8rem 10%;
+  background: radial-gradient(circle at center, #0f0c12, #09060c 70%);
+}
+
+.portfolio h2 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: var(--creme);
+  font-size: 2.8rem;
+  margin-bottom: 3rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: inherit;
+}
+
+.project-card:hover {
+  transform: scale(1.03);
+  border: 1px solid var(--creme);
+  box-shadow: 0 6px 25px rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+
+.project-card img {
+  width: 100%;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.project-card .info {
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+}
+.project-card:focus-visible {
+  outline: 2px solid var(--purp);
+  outline-offset: 4px;
+}
+
+/* Remove underline from project card info */
+.project-card .info a {
+  text-decoration: none;
+}
+
+.project-card h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--creme);
+  font-size: 1.3rem;
+  margin: 0 0 0.4rem;
+  text-decoration: none;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+  text-decoration: none;
+}
+
+/* ==============================
+   SHOP - MINI VERSION
+============================== */
+.mini-shop {
+  padding: 6rem 10%;
+  background: radial-gradient(circle at center, #0f0c12, #09060c 70%);
+}
+
+.mini-shop h2 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: var(--creme);
+  font-size: 2.8rem;
+  margin-bottom: 3rem;
+}
+
+.mini-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.mini-product-card {
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.mini-product-card:hover {
+  filter: brightness(1.1);
+  transform: scale(1.03);
+  border: 1px solid var(--purp);
+  box-shadow: 0 8px 25px rgba(235,160,241,0.15);
+}
+
+.mini-product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius);
+  object-fit: cover;
+  margin-bottom: 1rem;
+  transition: filter .3s ease, transform .3s ease;
+}
+
+.mini-product-card h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--creme);
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.mini-product-card .bio {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.8rem 0;
+  line-height: 1.4;
+}
+
+.mini-product-card .price {
+  color: var(--creme);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.mini-product-card .btn {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+/* ===== PROJECT GRID (Smaller Thumbs) ===== */
+.project-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+.modal-content {
+  background: rgba(15, 15, 18, 0.98);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  color: var(--creme);
+  padding: 2rem;
+  width: 90%;
+  max-width: 500px;
+  text-align: left;
+  animation: fadeIn 0.4s ease;
+}
+/* =======================================
+   CTA + FOOTER — RESTORED VERSION
+======================================= */
+.cta {
+  text-align: center;
+  background: #0b0b0c;
+  padding: 6rem 10%;
+}
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--creme);
+  margin-bottom: 1rem;
+}
+.cta p {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+footer {
+  background: #0b0b0c;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 3rem 10%;
+  color: var(--muted);
+  font-size: .9rem;
+  text-align: left;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+footer .brand {
+  color: var(--creme);
+  font-weight: 500;
+  margin-bottom: .5rem;
+}
+
+footer .note {
+  margin: 0 0 .5rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+footer .disclaimer {
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.4;
+  max-width: 400px;
+}
+
+footer .links {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+footer .links a {
+  color: var(--purp);
+  font-size: .9rem;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+footer .links a:hover {
+  color: #fff;
+}
+
+@media(max-width:800px){
+  .footer-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  footer .disclaimer {
+    margin: 0 auto;
+  }
+  footer .links {
+    align-items: center;
+  }
+}
+
+.shop h2 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: var(--creme);
+  font-size: 2.8rem;
+  margin-bottom: 3rem;
+}

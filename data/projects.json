@@ -1,0 +1,23 @@
+[
+  {
+    "title": "RedLight: Heauxs & Heroes",
+    "role": "Creative Direction, Storytelling, World Design",
+    "description": "An erotic-superhero narrative series exploring liberation and divine femininity.",
+    "thumbnail": "assets/img/heauxs.png",
+    "link": "rlheauxs.html"
+  },
+  {
+    "title": "[TRAPPED ARTIST]",
+    "role": "Branding, Apparel, Lifestyle",
+    "description": "Apparel built for those stuck between freedom and creation.",
+    "thumbnail": "assets/img/trappedartist1.png",
+    "link": "trapped-artist.html"
+  },
+  {
+    "title": "RedLight Magazine",
+    "role": "Publication Concept & Design",
+    "description": "Digital magazine bridging sensual art, philosophy, and power.",
+    "thumbnail": "assets/img/magazine.png",
+    "link": "magazine.html"
+  }
+]
